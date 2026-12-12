@@ -9,3 +9,10 @@ __pycache__/
 # File temporanei e risultati del sampler
 tmp/
 benchmarks/*_results*/
+
+# Risultati dei test e della copertura
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/

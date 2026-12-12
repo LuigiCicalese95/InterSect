@@ -126,7 +126,29 @@ Il campionatore lavora su una copia della formula in `tmp/tmp_<id>.smt2`, nella 
 
 ## Test
 
-Il repository non contiene ancora test automatici. La suite (pytest) e le istruzioni per lanciarla saranno aggiunte in questa sezione.
+La suite usa pytest e misura la branch coverage con coverage.py sui tre moduli in `scripts/`. I test di unità stanno in `tests/unit/`, quelli di sistema in `tests/system/`. Il piano è in `_ista_docs/02_Pre-Modification_System_Testing.pdf`.
+
+Per installare le dipendenze di test:
+
+```bash
+python -m pip install -r requirements-dev.txt
+```
+
+Per lanciare la suite, dalla radice del repository:
+
+```bash
+pytest
+```
+
+La configurazione è in `pytest.ini` e `.coveragerc`: il comando stampa anche la copertura, con le righe e i rami non coperti. Per eseguire un solo file o un solo test si danno il percorso o l'opzione `-k`:
+
+```bash
+pytest tests/unit/test_infrastructure.py
+```
+
+Le fixture comuni sono in `tests/conftest.py`: seme fissato prima di ogni test, directory temporanea per `results_root`, sostituzione di `run_z3_and_get_model` nei test che non hanno Z3 per oggetto, e un limite di tempo che ferma un test rimasto in attesa. Il seme vale per il processo dei test. I processi del `ProcessPoolExecutor` non lo ricevono a ogni test: con il metodo `fork` (Linux, quindi GitHub Actions) ereditano lo stato del processo dei test, con `spawn` (macOS, Windows) partono da uno stato non fissato. Un test non deve quindi dipendere dai valori generati nei processi del pool.
+
+GitHub Actions lancia lo stesso comando con Python 3.12 a ogni push e a ogni pull request su `development` (`.github/workflows/tests.yml`) e salva il rapporto di copertura come artefatto.
 
 ## Licenza
 
