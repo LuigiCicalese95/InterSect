@@ -1,0 +1,12 @@
+# Branch coverage of the three modules under test (test plan, section 5.2).
+[run]
+branch = True
+# source lists the three modules even when a test run does not import one of them.
+source = scripts
+# The sampler runs masks in a ProcessPoolExecutor: measure the workers too.
+concurrency = multiprocessing,thread
+parallel = True
+
+[report]
+show_missing = True
+skip_empty = True
